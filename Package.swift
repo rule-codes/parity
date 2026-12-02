@@ -12,10 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Parity", targets: ["Parity"]),
-
-        .library(name: "Parity Foundation Integration", targets: ["Parity Foundation Integration"]),
-        .library(name: "Parity Test Support", targets: ["Parity Test Support"]),
+        .library(name: "Parity", targets: ["Parity"])
     ],
     traits: [
         .trait(name: "Finite", description: "Finite integration"),
@@ -46,7 +43,6 @@ let package = Package(
             name: "Parity Algebra Integration Tests",
             dependencies: [
                 .target(name: "Parity"),
-                .target(name: "Parity Test Support"),
                 .product(name: "Algebra", package: "algebra", condition: .when(traits: ["Algebra"])),
                 .product(name: "Optic", package: "optic", condition: .when(traits: ["Algebra"])),
             ],
@@ -67,25 +63,11 @@ let package = Package(
             path: "Sources/Parity"
         ),
 
-        .target(
-            name: "Parity Foundation Integration",
-            dependencies: [
-                .target(name: "Parity")
-            ],
-            path: "Sources/Parity Foundation Integration"
-        ),
-        .target(
-            name: "Parity Test Support",
-            dependencies: [
-                .target(name: "Parity")
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Parity Tests",
             dependencies: [
                 .target(name: "Parity"),
-                .target(name: "Parity Test Support"),
+                .product(name: "Pair", package: "pair"),
             ],
             path: "Tests/Parity Tests"
         ),
