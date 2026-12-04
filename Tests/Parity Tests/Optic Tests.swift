@@ -4,13 +4,13 @@
     import Testing
 
     @Suite
-    struct `Optic Iso Tests` {
+    struct `Optic Tests` {
         @Suite struct Unit {}
         @Suite struct `Edge Case` {}
         @Suite struct Integration {}
     }
 
-    extension `Optic Iso Tests`.Unit {
+    extension `Optic Tests`.Unit {
 
         @Test
         func `Optic Iso round-trips`() {

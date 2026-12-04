@@ -1,14 +1,16 @@
 import Parity
 import Testing
 
-@Suite
-struct `Parity Pair Tests` {
-    @Suite struct Unit {}
-    @Suite struct `Edge Case` {}
-    @Suite struct Integration {}
+extension Parity {
+    @Suite
+    struct `Pair Tests` {
+        @Suite struct Unit {}
+        @Suite struct `Edge Case` {}
+        @Suite struct Integration {}
+    }
 }
 
-extension `Parity Pair Tests`.Unit {
+extension Parity.`Pair Tests`.Unit {
 
     @Test
     func `Parity Value typealias resolves through Pair`() {

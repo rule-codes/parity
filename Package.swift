@@ -39,26 +39,17 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
     ],
     targets: [
-        .testTarget(
-            name: "Parity Algebra Integration Tests",
-            dependencies: [
-                .target(name: "Parity"),
-                .product(name: "Algebra", package: "algebra", condition: .when(traits: ["Algebra"])),
-                .product(name: "Optic", package: "optic", condition: .when(traits: ["Algebra"])),
-            ],
-            path: "Tests/Parity Algebra Integration Tests"
-        ),
         .target(
             name: "Parity",
             dependencies: [
-                .product(name: "Algebra", package: "algebra", condition: .when(traits: ["Algebra"])),
-                .product(name: "Optic", package: "optic", condition: .when(traits: ["Algebra"])),
+                .product(name: "Algebra", package: "algebra"),
+                .product(name: "Optic", package: "optic"),
                 .product(name: "Pair", package: "pair"),
-                .product(name: "Finite", package: "finite", condition: .when(traits: ["Finite"])),
-                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Finite"])),
-                .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["Finite"])),
-                .product(name: "Index", package: "index", condition: .when(traits: ["Finite"])),
-                .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Finite"])),
+                .product(name: "Finite", package: "finite"),
+                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Ordinal", package: "ordinal"),
+                .product(name: "Index", package: "index"),
+                .product(name: "Tagged", package: "tagged"),
             ],
             path: "Sources/Parity"
         ),
@@ -68,19 +59,13 @@ let package = Package(
             dependencies: [
                 .target(name: "Parity"),
                 .product(name: "Pair", package: "pair"),
+                .product(name: "Algebra", package: "algebra"),
+                .product(name: "Optic", package: "optic"),
+                .product(name: "Finite", package: "finite"),
+                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Ordinal", package: "ordinal"),
             ],
             path: "Tests/Parity Tests"
-        ),
-        .testTarget(
-            name: "Parity Finite Algebra Migration Tests",
-            dependencies: [
-                .target(name: "Parity"),
-                .product(name: "Finite", package: "finite", condition: .when(traits: ["Finite"])),
-                .product(name: "Algebra", package: "algebra", condition: .when(traits: ["Finite"])),
-                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Finite"])),
-                .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["Finite"])),
-            ],
-            path: "Tests/Parity Finite Algebra Migration Tests"
         ),
     ],
     swiftLanguageModes: [.v6]
