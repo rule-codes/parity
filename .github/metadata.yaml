@@ -1,9 +1,0 @@
-description: "Parity (the Z₂ even/odd primitive) for Swift."
-topics:
-  - primitives
-  - parity
-  - type-safety
-homepage: "https://rule.codes"
-readme:
-  family: E
-class: atom
