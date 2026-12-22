@@ -5,7 +5,7 @@
     import Testing
 
     @Suite
-    struct `Parity Field Tests` {
+    struct `Algebra.Field Tests` {
         @Test(arguments: Parity.allCases, Parity.allCases)
         func `the field of parities is the integers modulo two`(_ lhs: Parity, _ rhs: Parity) throws {
             let field = Algebra.Field<Parity>.z2

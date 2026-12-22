@@ -5,7 +5,7 @@
     import Testing
 
     @Suite
-    struct `Parity Group Tests` {
+    struct `Algebra.Group Tests` {
         @Test(arguments: Parity.allCases, Parity.allCases)
         func `the additive group adds parities`(_ lhs: Parity, _ rhs: Parity) {
             let group = Algebra.Group<Parity>.additive
