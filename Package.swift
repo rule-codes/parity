@@ -35,8 +35,6 @@ let package = Package(
         ),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
-        .package(url: "https://github.com/rule-codes/index", branch: "main"),
-        .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
     ],
     targets: [
         .target(
@@ -48,8 +46,6 @@ let package = Package(
                 .product(name: "Finite", package: "finite"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Ordinal", package: "ordinal"),
-                .product(name: "Index", package: "index"),
-                .product(name: "Tagged", package: "tagged"),
             ],
             path: "Sources/Parity"
         ),
