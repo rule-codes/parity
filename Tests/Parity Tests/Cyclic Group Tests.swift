@@ -19,14 +19,14 @@
 
     extension `Cyclic Group Tests`.`Cyclic Group - Z2 over Parity`.Unit {
         @Test
-        func `identity is even`() {
-            let group = Algebra.Group<Parity>.cyclic
+        func `identity is even`() throws {
+            let group = try #require(Algebra.Group<Parity>.cyclic)
             #expect(group.identity == .even)
         }
 
         @Test
-        func `addition modulo 2`() {
-            let group = Algebra.Group<Parity>.cyclic
+        func `addition modulo 2`() throws {
+            let group = try #require(Algebra.Group<Parity>.cyclic)
             #expect(group(.even, .even) == .even)
             #expect(group(.even, .odd) == .odd)
             #expect(group(.odd, .even) == .odd)
@@ -36,8 +36,8 @@
 
     extension `Cyclic Group Tests`.`Cyclic Group - Z2 over Parity`.`Edge Case` {
         @Test
-        func `every element is self-inverse`() {
-            let group = Algebra.Group<Parity>.cyclic
+        func `every element is self-inverse`() throws {
+            let group = try #require(Algebra.Group<Parity>.cyclic)
             #expect(group.inverting(.even) == .even)
             #expect(group.inverting(.odd) == .odd)
         }
