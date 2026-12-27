@@ -40,12 +40,20 @@ let package = Package(
         .target(
             name: "Parity",
             dependencies: [
-                .product(name: "Algebra", package: "algebra"),
-                .product(name: "Optic", package: "optic"),
+                .product(
+                    name: "Algebra",
+                    package: "algebra",
+                    condition: .when(traits: ["Algebra"])
+                ),
+                .product(name: "Optic", package: "optic", condition: .when(traits: ["Algebra"])),
                 .product(name: "Pair", package: "pair"),
-                .product(name: "Finite", package: "finite"),
-                .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Ordinal", package: "ordinal"),
+                .product(name: "Finite", package: "finite", condition: .when(traits: ["Finite"])),
+                .product(
+                    name: "Cardinal",
+                    package: "cardinal",
+                    condition: .when(traits: ["Finite"])
+                ),
+                .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["Finite"])),
             ],
             path: "Sources/Parity"
         ),
@@ -55,11 +63,19 @@ let package = Package(
             dependencies: [
                 .target(name: "Parity"),
                 .product(name: "Pair", package: "pair"),
-                .product(name: "Algebra", package: "algebra"),
-                .product(name: "Optic", package: "optic"),
-                .product(name: "Finite", package: "finite"),
-                .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Ordinal", package: "ordinal"),
+                .product(
+                    name: "Algebra",
+                    package: "algebra",
+                    condition: .when(traits: ["Algebra", "Finite"])
+                ),
+                .product(name: "Optic", package: "optic", condition: .when(traits: ["Algebra"])),
+                .product(name: "Finite", package: "finite", condition: .when(traits: ["Finite"])),
+                .product(
+                    name: "Cardinal",
+                    package: "cardinal",
+                    condition: .when(traits: ["Finite"])
+                ),
+                .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["Finite"])),
             ],
             path: "Tests/Parity Tests"
         ),
