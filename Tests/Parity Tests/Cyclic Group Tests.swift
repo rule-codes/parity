@@ -55,9 +55,9 @@
     extension `Cyclic Group Tests`.`Classification Finite Conformances`.Unit {
         @Test
         func `parity count and ordinals`() {
-            #expect(Parity.count == Cardinal(UInt(2)))
-            #expect(Parity.even.ordinal == Ordinal(UInt(0)))
-            #expect(Parity.odd.ordinal == Ordinal(UInt(1)))
+            #expect(Parity.count == Cardinal(2))
+            #expect(Parity.even.ordinal == Ordinal(0))
+            #expect(Parity.odd.ordinal == Ordinal(1))
         }
     }
 

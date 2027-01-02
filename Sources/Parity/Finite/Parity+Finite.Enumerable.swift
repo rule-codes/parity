@@ -6,13 +6,13 @@
     extension Parity: Finite.Enumerable {
 
         @inlinable
-        public static var count: Cardinal { Cardinal(UInt(2)) }
+        public static var count: Cardinal { Cardinal(2) }
 
         @inlinable
         public var ordinal: Ordinal {
             switch self {
-            case .even: Ordinal(UInt(0))
-            case .odd: Ordinal(UInt(1))
+            case .even: Ordinal(0)
+            case .odd: Ordinal(1)
             }
         }
 
